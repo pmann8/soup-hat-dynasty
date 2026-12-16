@@ -1,10 +1,15 @@
 <script>
+    import SortIcon from './SortIcon.svelte';
+
     export let open = false;
     export let team = null;
     export let standing = null;
     export let onClose = () => {};
 
     let dialogEl;
+    let sortField = 'games';
+    let sortDirection = 'desc';
+    let wasOpen = false;
 
     function formatWeeks(weeks) {
         if (!weeks?.length) return '—';
@@ -46,6 +51,39 @@
 
     $: players = (standing?.gamesMissedPlayers ?? []).filter((player) => player.games > 0);
     $: expectedTotal = standing?.gamesMissedExpected ?? players.reduce((sum, player) => sum + (Number(player.expectedPoints) || 0), 0);
+    $: if (open && !wasOpen) {
+        sortField = 'games';
+        sortDirection = 'desc';
+    }
+    $: wasOpen = open;
+    $: sortedPlayers = sortPlayers(players, sortField, sortDirection);
+
+    function setSort(field) {
+        if (sortField === field) {
+            sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            sortField = field;
+            sortDirection = field === 'name' || field === 'pos' ? 'asc' : 'desc';
+        }
+    }
+
+    function sortPlayers(list, field, direction) {
+        const sign = direction === 'asc' ? 1 : -1;
+        return [...list].sort((a, b) => {
+            const left = playerSortValue(a, field);
+            const right = playerSortValue(b, field);
+            if (left < right) return -1 * sign;
+            if (left > right) return 1 * sign;
+            return (a.name || '').localeCompare(b.name || '');
+        });
+    }
+
+    function playerSortValue(player, field) {
+        if (field === 'name') return (player.name || '').toLowerCase();
+        if (field === 'pos') return (player.pos || '').toLowerCase();
+        if (field === 'expected') return Number(player.expectedPoints) || 0;
+        return player.games || 0;
+    }
 
     function formatExpected(value) {
         const num = Number(value);
@@ -79,17 +117,37 @@
             <table>
                 <thead>
                     <tr>
-                        <th class="player">Player</th>
-                        <th>Pos</th>
+                        <th class="player">
+                            <button type="button" class="sortButton" class:active={sortField === 'name'} onclick={() => setSort('name')}>
+                                Player
+                                <SortIcon active={sortField === 'name'} direction={sortDirection} />
+                            </button>
+                        </th>
+                        <th>
+                            <button type="button" class="sortButton" class:active={sortField === 'pos'} onclick={() => setSort('pos')}>
+                                Pos
+                                <SortIcon active={sortField === 'pos'} direction={sortDirection} />
+                            </button>
+                        </th>
                         <th>NFL</th>
-                        <th>Games</th>
-                        <th title="Expected fantasy points missed, using this league's scoring">Expected</th>
+                        <th>
+                            <button type="button" class="sortButton" class:active={sortField === 'games'} onclick={() => setSort('games')}>
+                                Games
+                                <SortIcon active={sortField === 'games'} direction={sortDirection} />
+                            </button>
+                        </th>
+                        <th title="Expected fantasy points missed, using this league's scoring">
+                            <button type="button" class="sortButton" class:active={sortField === 'expected'} onclick={() => setSort('expected')}>
+                                Expected
+                                <SortIcon active={sortField === 'expected'} direction={sortDirection} />
+                            </button>
+                        </th>
                         <th class="weeks ir">IR</th>
                         <th class="weeks out">Out</th>
                     </tr>
                 </thead>
                 <tbody>
-                    {#each players as player}
+                    {#each sortedPlayers as player (player.id)}
                         <tr>
                             <td class="player">{player.name}</td>
                             <td>{player.pos}</td>
@@ -188,6 +246,29 @@
         letter-spacing: 0.04em;
         text-transform: uppercase;
         padding: 0.7rem 0.4rem;
+    }
+
+    .sortButton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        background: none;
+        border: 0;
+        padding: 0;
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        cursor: pointer;
+    }
+
+    th.player .sortButton {
+        justify-content: flex-start;
+    }
+
+    .sortButton.active {
+        color: var(--chalk);
     }
 
     td {
