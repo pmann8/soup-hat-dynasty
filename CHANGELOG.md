@@ -4,6 +4,21 @@ All notable changes to **Soup Hat Dynasty** are documented here.
 
 This site is a fork of [League Page](https://github.com/nmelhado/league-page). Version **3.x** is the Soup Hat Dynasty modernization line (branched from upstream **2.5.1**). Upstream template history is preserved below under [League Page (upstream)](#league-page-upstream).
 
+## [3.3.0](https://github.com/pmann8/soup-hat-dynasty/compare/soup-hat-dynasty-v3.2.0...soup-hat-dynasty-v3.3.0) (2026-12-16)
+
+
+### Added
+
+* **standings:** add clinch status indicators and improve responsive table layout ([be307aa](https://github.com/pmann8/soup-hat-dynasty/commit/be307aa71e1d99c19e2882353cc6054986eefc61))
+* **standings:** add games missed and transaction metrics to standings table ([2373e46](https://github.com/pmann8/soup-hat-dynasty/commit/2373e464bde924b431ff8b3b6f66d66ceb60f62a))
+* **standings:** calculate and display expected points for missed games ([c544541](https://github.com/pmann8/soup-hat-dynasty/commit/c5445411b0440adecaf02d9d75381a2e9afc8c9a))
+
+
+### Fixed
+
+* center champion laurel on awards podium avatar ([5f77906](https://github.com/pmann8/soup-hat-dynasty/commit/5f779060552c84a5b7c36f24ea1c7c62fea01c29))
+* tighten awards podium layout so place names stay visible ([4fcf351](https://github.com/pmann8/soup-hat-dynasty/commit/4fcf351c0238a74121caa62954e1a43d4c35fcc0))
+
 ## [3.2.0](https://github.com/pmann8/soup-hat-dynasty/compare/soup-hat-dynasty-v3.1.0...soup-hat-dynasty-v3.2.0) (2026-12-16)
 
 
