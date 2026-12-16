@@ -4,6 +4,13 @@ All notable changes to **Soup Hat Dynasty** are documented here.
 
 This site is a fork of [League Page](https://github.com/nmelhado/league-page). Version **3.x** is the Soup Hat Dynasty modernization line (branched from upstream **2.5.1**). Upstream template history is preserved below under [League Page (upstream)](#league-page-upstream).
 
+## [3.4.0](https://github.com/pmann8/soup-hat-dynasty/compare/soup-hat-dynasty-v3.3.0...soup-hat-dynasty-v3.4.0) (2026-12-16)
+
+
+### Added
+
+* **standings:** add expected points missed column and sortable players dialog ([871c01c](https://github.com/pmann8/soup-hat-dynasty/commit/871c01c96e3c467138af2df90fd489e05ec1eabf))
+
 ## [3.3.0](https://github.com/pmann8/soup-hat-dynasty/compare/soup-hat-dynasty-v3.2.0...soup-hat-dynasty-v3.3.0) (2026-12-16)
 
 
