@@ -9,6 +9,7 @@ This site is a fork of [League Page](https://github.com/nmelhado/league-page). V
 
 ### Added
 
+* **standings:** add clinch status indicators and improve responsive table layout ([be307aa](https://github.com/pmann8/soup-hat-dynasty/commit/be307aa71e1d99c19e2882353cc6054986eefc61))
 * **standings:** add games missed and transaction metrics to standings table ([2373e46](https://github.com/pmann8/soup-hat-dynasty/commit/2373e464bde924b431ff8b3b6f66d66ceb60f62a))
 * **standings:** calculate and display expected points for missed games ([c544541](https://github.com/pmann8/soup-hat-dynasty/commit/c5445411b0440adecaf02d9d75381a2e9afc8c9a))
 
