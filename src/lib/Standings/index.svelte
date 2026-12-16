@@ -25,6 +25,7 @@
         { name: "Max Points For", field: "maxFpts" },
         { name: "Win Streak", field: "streak" },
         { name: "Games Missed", field: "gamesMissed", title: "Regular-season games missed by players who were on IR or ruled Out while on this roster. Bye weeks are not counted." },
+        { name: "Pts Missed", field: "gamesMissedExpected", title: "Total expected fantasy points missed by players who were IR or Out. Bye weeks are not counted." },
         { name: "Transactions", field: "transactions", title: "Trades and waivers this season" }
     ];
 
@@ -348,13 +349,13 @@
         line-height: 1.1;
         letter-spacing: -0.03em;
         margin: 2rem auto 1.5rem;
-        max-width: 1100px;
+        max-width: 1440px;
         padding: 0 1rem;
         color: var(--chalk);
     }
 
     .standingsTable {
-        width: min(1120px, 100%);
+        width: min(1440px, 100%);
         max-width: 100%;
         box-sizing: border-box;
         margin: 0.5em auto 5em;
@@ -391,7 +392,7 @@
     :global(.standingsTable .mdc-data-table__table) {
         width: 100%;
         min-width: 0;
-        table-layout: fixed;
+        table-layout: auto;
         white-space: normal;
     }
 
@@ -400,7 +401,15 @@
     }
 
     :global(.standingsTable .teamCol) {
-        width: 9rem;
+        width: 8rem;
+    }
+
+    :global(.standingsTable .wideCol) {
+        width: 7.6rem;
+    }
+
+    :global(.standingsTable .txnCol) {
+        width: 1%;
     }
 
 
@@ -417,9 +426,9 @@
         text-align: center;
         color: var(--copper) !important;
         font-family: var(--font-display) !important;
-        letter-spacing: 0.03em !important;
+        letter-spacing: 0.02em !important;
         text-transform: uppercase !important;
-        font-size: 0.7rem !important;
+        font-size: 0.8rem !important;
         padding: 8px 4px !important;
         white-space: normal !important;
     }
@@ -429,6 +438,21 @@
         color: var(--chalk) !important;
         padding: 8px 4px !important;
         white-space: normal !important;
+    }
+
+    :global(.standingsTable .mdc-data-table__header-cell.txnCol),
+    :global(.standingsTable .mdc-data-table__cell.txnCol) {
+        width: 1%;
+        white-space: nowrap !important;
+        padding-right: 12px !important;
+    }
+
+    :global(.standingsTable .txnCol .sortButton),
+    :global(.standingsTable .txnCol .sortLabel) {
+        width: auto;
+        max-width: none;
+        min-width: max-content;
+        white-space: nowrap;
     }
 
     .sortButton {
@@ -457,6 +481,66 @@
         min-width: 0;
         white-space: normal;
         line-height: 1.2;
+    }
+
+    @media (max-width: 720px) {
+        h1 {
+            margin: 1.25rem auto 1rem;
+            padding: 0 0.75rem;
+        }
+
+        .standingsTable {
+            width: 100%;
+            padding: 0 0.5rem;
+            margin-bottom: 3rem;
+        }
+
+        :global(.standingsTable .mdc-data-table__table) {
+            width: max-content;
+            min-width: 100%;
+            table-layout: auto;
+        }
+
+        :global(.standingsTable .mdc-data-table__header-cell),
+        :global(.standingsTable .mdc-data-table__cell) {
+            white-space: nowrap !important;
+            padding: 8px 10px !important;
+        }
+
+        :global(.standingsTable .rankCol) {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            width: 2.5rem;
+            min-width: 2.5rem;
+            max-width: 2.5rem;
+            box-sizing: border-box;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            background: var(--panel);
+        }
+
+        :global(.standingsTable .rankCol .icon) {
+            display: none;
+        }
+
+        :global(.standingsTable .teamCol) {
+            position: sticky;
+            left: 2.5rem;
+            z-index: 2;
+            width: 10.5rem;
+            min-width: 10.5rem;
+            max-width: 10.5rem;
+            box-sizing: border-box;
+            background: var(--panel);
+            text-align: left;
+            box-shadow: 10px 0 10px -10px rgba(0, 0, 0, 0.7);
+        }
+
+        :global(.standingsTable .mdc-data-table__header-cell.rankCol),
+        :global(.standingsTable .mdc-data-table__header-cell.teamCol) {
+            z-index: 3;
+        }
     }
 </style>
 
@@ -501,7 +585,7 @@
 						</button>
 					</Cell>
 					{#each columnOrder as column}
-						<Cell class="center wrappable">
+						<Cell class="center wrappable {column.field === 'transactions' ? 'txnCol' : ''} {column.field === 'ptsDiff' ? 'wideCol' : ''}">
 							<button
 								type="button"
 								class="sortButton"

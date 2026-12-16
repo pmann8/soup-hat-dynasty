@@ -13,6 +13,12 @@
         if (!Number.isFinite(num)) return value ?? '';
         return num.toFixed(2);
     }
+
+    function formatExpected(value) {
+        const num = Number(value);
+        if (!Number.isFinite(num)) return '—';
+        return num.toFixed(1);
+    }
 </script>
 
 <style>
@@ -74,6 +80,34 @@
         flex: none;
         line-height: 0;
     }
+
+    @media (max-width: 720px) {
+        .team {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: left;
+            gap: 0.45rem;
+        }
+
+        .teamAvatar {
+            height: 28px;
+            width: 28px;
+            margin: 0;
+        }
+
+        .teamName {
+            justify-content: flex-start;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .teamName span:first-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
 </style>
 
 <Row class="contrastRow">
@@ -116,6 +150,18 @@
                     {standing.gamesMissed}
                 </button>
             {:else if column.field === 'gamesMissed'}
+                —
+            {:else if column.field === 'gamesMissedExpected' && standing.gamesMissedExpected != null}
+                <button
+                    type="button"
+                    class="detailButton"
+                    aria-haspopup="dialog"
+                    aria-label={`${formatExpected(standing.gamesMissedExpected)} expected points missed for ${team?.name ?? 'team'}. Show players.`}
+                    onclick={() => onGamesMissed?.(standing)}
+                >
+                    {formatExpected(standing.gamesMissedExpected)}
+                </button>
+            {:else if column.field === 'gamesMissedExpected'}
                 —
             {:else if column.field === 'transactions' && standing.transactions != null}
                 <button
